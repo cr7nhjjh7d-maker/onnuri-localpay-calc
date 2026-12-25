@@ -1,6 +1,6 @@
 /* Service Worker — 온누리·지역화폐 절약 계산기 (같은 출처 정적 파일만 캐시, 외부 요청 없음) */
 'use strict';
-var VERSION = 'onc-pwa-20261223a';
+var VERSION = 'onc-pwa-20261226w';
 var PRECACHE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './og-image.png'];
 
 self.addEventListener('install', function (e) {

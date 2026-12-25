@@ -512,6 +512,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, label:focus-within {
   html { scroll-behavior: auto; }
 }
 
+/* ── 참고용 추정 경고 1줄 — 결과 숫자 바로 위 (2026-12-26) ── */
+.refwarn { display: block; margin: 6px 0 8px; padding: 7px 10px 7px 11px; border-radius: 10px;
+  border-left: 4px solid var(--warn); background: var(--warn-soft); color: var(--ink);
+  font-size: 12.5px; font-weight: 800; line-height: 1.45; text-align: left;
+  word-break: keep-all; overflow-wrap: anywhere; }
+html:lang(ja) .refwarn, html:lang(zh) .refwarn { word-break: normal; }
+
 </style>
 <!--PU-HEAD-->
 <style id="pu-css">
@@ -940,6 +947,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
 
       <div class="hero-total" id="preview">
         <p class="ht-label" data-i18n="calc.previewLabel"></p>
+        <p class="refwarn" data-i18n="res.refWarn"></p>
         <div class="prev-grid three">
           <div class="prev-box" id="prevDiscountBox">
             <span data-i18n="calc.prevDiscount"></span>
@@ -1183,6 +1191,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
 
         <section class="sumcard" id="summaryCard">
           <h3 class="h3" data-i18n="res.summaryTitle"></h3>
+          <p class="refwarn" data-i18n="res.refWarn"></p>
           <div class="rows" id="resRows"></div>
           <p class="prev-diff" id="sumLine"></p>
         </section>
@@ -1498,6 +1507,7 @@ I18N.ko = {
     "kicker": "YOUR SAVINGS",
     "h1": "지금 지출 구조에 가장 맞는 조합",
     "summaryTitle": "추천 조합의 연간 효과",
+    "refWarn": "⚠️ 참고용 추정입니다. 실제 할인·한도와 다를 수 있으니 충전 전 공식 안내에서 꼭 확인하세요.",
     "rowMonthly": "월 지출 합계",
     "rowDiscount": "상품권 할인·환급 (연)",
     "rowOnnuri": "· 온누리상품권",
@@ -1878,6 +1888,7 @@ I18N.en = {
     "kicker": "YOUR SAVINGS",
     "h1": "The mix that fits your spending",
     "summaryTitle": "Yearly effect of the recommended mix",
+    "refWarn": "⚠️ Estimate only. Actual rates and limits may differ — check the official notice before topping up.",
     "rowMonthly": "Monthly spending total",
     "rowDiscount": "Certificate discount/refund (yr)",
     "rowOnnuri": "· Onnuri gift certificate",
@@ -2258,6 +2269,7 @@ I18N.ja = {
     "kicker": "YOUR SAVINGS",
     "h1": "今の支出構造に最も合う組合せ",
     "summaryTitle": "おすすめの組合せの年間効果",
+    "refWarn": "⚠️ 参考用の試算です。実際の割引率・上限額と異なるため、チャージ前に公式案内でご確認ください。",
     "rowMonthly": "月の支出合計",
     "rowDiscount": "商品券の割引・還付（年）",
     "rowOnnuri": "・オンヌリ商品券",
@@ -2638,6 +2650,7 @@ I18N.zh = {
     "kicker": "YOUR SAVINGS",
     "h1": "最适合当前支出结构的组合",
     "summaryTitle": "推荐组合的全年效果",
+    "refWarn": "⚠️ 仅供参考估算。实际折扣率与额度可能不同，充值前请以官方说明为准。",
     "rowMonthly": "每月支出合计",
     "rowDiscount": "商品券折扣·返还（年）",
     "rowOnnuri": "· Onnuri商品券",
@@ -6035,6 +6048,98 @@ window.PU_CFG={"app": "onc", "asOf": "2026-12-23", "sepia": true, "hide": [], "c
         en: ['split', 'checklist', 'reference', 'traditional market 300000', 'salary 40000000', 'reset all'],
         ja: ['配分', 'チェックリスト', '基準', '伝統市場 300000', '総給与 40000000', '全リセット'],
         zh: ['分配', '清单', '基准', '传统市场 300000', '总工资 40000000', '全部重置']
+      }
+    },
+    'utility-bill-checker': {
+      mount: '#main', primary: ['#btnCalc'], copy: ['#btnCopy'],
+      reset: { steps: ['#btnReset', '#cfYes'] },
+      fields: [
+        { w: ['가스단가', '가스요금단가', 'gasrate', 'ガス単価', '燃气单价'], sel: '#f_gas_rate' },
+        { w: ['수도단가', '수도요금단가', 'waterrate', '水道単価', '水价'], sel: '#f_water_rate' },
+        { w: ['전월사용량', '전월', '지난달', 'previousmonth', 'prevmonth', '前月', '上月'], sel: '#f_elec_prev' },
+        { w: ['전년동월', '전년', '작년', 'lastyear', 'yoy', '前年同月', '前年', '去年同月'], sel: '#f_elec_yoy' },
+        { w: ['전기사용량', '전기사용', '전기요금', '전기', 'electricity', 'electric', 'kwh', '電気', '电费', '用电'], sel: '#f_elec_kwh' },
+        { w: ['가스사용량', '도시가스', '가스', 'gas', 'ガス', '燃气'], sel: '#f_gas_m3' },
+        { w: ['수도사용량', '수도', '물', 'water', '水道', '自来水', '水费'], sel: '#f_water_m3' },
+        { w: ['난방사용량', '지역난방', '난방', 'heating', 'heat', '暖房', '采暖'], sel: '#f_heat_mcal' },
+        { w: ['관리비', 'mgmt', 'maintenance', 'managementfee', '管理費', '物业费'], sel: '#f_mgmt_bill' },
+        { w: ['절감률', '목표절감률', 'cut', 'savepct', '削減率', '节约率'], sel: '#f_cut_pct' },
+        { w: ['면적', '평수', 'area', 'size', '面積', '面积', '坪数'], sel: '#f_area' }
+      ],
+      syn: [
+        { w: ['진단', '점검', '이상징후', 'diag', 'diagnose', 'checkup', '診断', '诊断'], sel: '.tab[data-tab="diag"]' },
+        { w: ['절약', '시뮬', '시뮬레이터', '캐시백', '절약계산', 'save', 'saving', 'simulator', 'cashback', '節約', 'シミュレーター', '节省', '节能', '返现'], sel: '.tab[data-tab="save"]' },
+        { w: ['체크리스트', '체크', '문의문구', 'checklist', 'check', 'draft', 'チェックリスト', 'チェック', '清单', '检查'], sel: '.tab[data-tab="check"]' },
+        { w: ['기준', '안내', '공식링크', 'guide', 'reference', 'links', '基準', '指南', '标准'], sel: '.tab[data-tab="guide"]' }
+      ],
+      ex: {
+        ko: ['절약', '체크리스트', '기준', '전기 320', '관리비 120000', '전체 초기화'],
+        en: ['saving', 'checklist', 'reference', 'electricity 320', 'maintenance fee 120000', 'reset all'],
+        ja: ['節約', 'チェックリスト', '基準', '電気 320', '管理費 120000', '全リセット'],
+        zh: ['节省', '清单', '基准', '用电 320', '物业费 120000', '全部重置']
+      }
+    },
+    'insurance-hike-guard': {
+      mount: '#main', primary: ['#btnCalc'], copy: ['#btnCopy'],
+      reset: { steps: ['#btnReset', '#cfYes'] },
+      fields: [
+        { w: ['전환보험료', '오세대보험료', '5세대보험료', '5세대', 'switchpremium', '5thpremium', '転換保険料', '转换保费'], sel: '#f_switch_prem' },
+        { w: ['자동차보험료', '자동차보험', '차보험료', '연보험료', 'carpremium', 'carinsurance', '自動車保険料', '车险保费'], sel: '#f_a_prem' },
+        { w: ['월보험료', '실손보험료', '보험료', 'premium', 'monthlypremium', '保険料', '保费'], sel: '#f_prem' },
+        { w: ['비급여', '비급여청구', '비급여보험금', 'noncovered', 'noncoveredclaim', '非給付', '自费', '非医保'], sel: '#f_noncov' },
+        { w: ['주행거리', '연간주행거리', '마일리지', 'mileage', '走行距離', '行驶距离'], sel: '#f_a_km' }
+      ],
+      syn: [
+        { w: ['실손', '실손진단', '진단', 'diag', 'health', '診断', '医疗险', '实损'], sel: '.tab[data-tab="diag"]' },
+        { w: ['자동차', '자동차보험', '차보험', 'auto', 'car', '自動車', '车险'], sel: '.tab[data-tab="auto"]' },
+        { w: ['체크', '체크리스트', '대응', 'check', 'checklist', 'チェック', '清单', '检查'], sel: '.tab[data-tab="check"]' },
+        { w: ['기준', '안내', '공식', 'guide', 'reference', '基準', '指南', '标准'], sel: '.tab[data-tab="guide"]' }
+      ],
+      ex: {
+        ko: ['자동차', '체크리스트', '기준', '월보험료 40000', '비급여 120만', '전체 초기화'],
+        en: ['car insurance', 'checklist', 'reference', 'premium 40000', 'non-covered 1.2 million', 'reset all'],
+        ja: ['自動車', 'チェックリスト', '基準', '保険料 40000', '非給付 120万', '全リセット'],
+        zh: ['车险', '清单', '标准', '保费 40000', '自费 120万', '全部重置']
+      }
+    },
+    'subscription-leak-guard': {
+      mount: '#main', copy: ['#btnCopy', '#btnCopySave'],
+      search: { input: '#subSearch', btn: null },
+      reset: { steps: ['#btnReset', '#cfYes'] },
+      syn: [
+        { w: ['내구독', '구독목록', '누수진단', '구독진단', 'mysubs', 'subscriptions', 'diag', 'サブスク一覧', '契約中', '我的订阅', '订阅清单'], sel: '.tab[data-tab="diag"]' },
+        { w: ['절약', '로테이션', '돌려보기', '절약시뮬', '시뮬레이터', 'save', 'rotation', 'savings', 'simulator', '節約', 'ローテーション', '节省', '轮换'], sel: '.tab[data-tab="save"]' },
+        { w: ['해지', '해지방어', '체크리스트', '캘린더', 'cancel', 'cancellation', 'checklist', 'calendar', '解約', '取消', '退订'], sel: '.tab[data-tab="cancel"]' },
+        { w: ['기준', '안내', '공식링크', 'guide', 'basis', 'reference', '基準', '指南', '基准'], sel: '.tab[data-tab="guide"]' }
+      ],
+      ex: {
+        ko: ['절약', '해지', '기준', '넷플릭스 검색', '구독 추가', '전체 초기화'],
+        en: ['save', 'cancel', 'reference', 'search netflix', 'add subscription', 'reset all'],
+        ja: ['節約', '解約', '基準', 'Netflix 検索', 'サブスク追加', '全リセット'],
+        zh: ['节省', '退订', '基准', '搜索 netflix', '添加订阅', '全部重置']
+      }
+    },
+    'policy-2027-checkmap': {
+      mount: '#main', primary: ['#btnCalc'], copy: ['#btnCopy'],
+      reset: { steps: ['#btnReset', '#cfYes'] },
+      fields: [
+        { w: ['실손보험료', '실손', '보험료', 'silson', 'healthpremium', '医療保険料', '実損保険料', '实损保费'], sel: '#f_sil' },
+        { w: ['대중교통비', '교통비', '대중교통', 'transit', 'transport', '公共交通', '交通费'], sel: '#f_transit' },
+        { w: ['온누리상품권', '온누리', 'onnuri', 'オンヌリ', 'Onnuri'], sel: '#f_onnuri' },
+        { w: ['월세', 'rent', '家賃', '房租'], sel: '#f_rent' },
+        { w: ['월소득', '소득', '월급', 'income', 'salary', 'monthlypay', '月収', '収入', '月收入', '收入'], sel: '#f_income' }
+      ],
+      syn: [
+        { w: ['진단', '내상황', '체크맵', 'diag', 'mycheck', 'mych', '診断', '诊断'], sel: '.tab[data-tab="diag"]' },
+        { w: ['도구', '연결도구', 'tools', 'tool', 'ツール', '工具'], sel: '.tab[data-tab="tools"]' },
+        { w: ['일정', '체크리스트', 'plan', 'dates', 'checklist', '日程', '清单'], sel: '.tab[data-tab="plan"]' },
+        { w: ['기준', '공식', 'guide', 'official', '基準', '公式', '基准', '官方'], sel: '.tab[data-tab="guide"]' }
+      ],
+      ex: {
+        ko: ['도구', '일정', '기준', '월소득 3000000', '월세 600000', '대중교통비 1500000', '전체 초기화'],
+        en: ['tools', 'dates', 'reference', 'income 3000000', 'rent 600000', 'transit 1500000', 'reset all'],
+        ja: ['ツール', '日程', '基準', '月収 3000000', '家賃 600000', '公共交通 1500000', '全リセット'],
+        zh: ['工具', '日程', '基准', '月收入 3000000', '房租 600000', '公共交通 1500000', '全部重置']
       }
     },
     'used-trade-guard': {
