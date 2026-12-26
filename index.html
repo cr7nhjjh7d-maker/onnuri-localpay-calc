@@ -519,6 +519,21 @@ a:focus-visible, button:focus-visible, input:focus-visible, label:focus-within {
   word-break: keep-all; overflow-wrap: anywhere; }
 html:lang(ja) .refwarn, html:lang(zh) .refwarn { word-break: normal; }
 
+/* ── 기준일 경과 경고 배지 — 30일 amber · 60일 이상 red (2026-12-26, 안전 기능 1) ── */
+.asofage { display: block; margin: 6px 0 8px; padding: 7px 10px 7px 11px; border-radius: 10px;
+  border-left: 4px solid var(--warn); background: var(--warn-soft); color: var(--warn);
+  font-size: 12.5px; font-weight: 800; line-height: 1.45; text-align: left;
+  word-break: keep-all; overflow-wrap: anywhere; }
+.asofage.alert { border-left-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
+.asofage[hidden] { display: none; }
+html:lang(ja) .asofage, html:lang(zh) .asofage { word-break: normal; }
+
+/* ── 공식 기관 직행 버튼 (2026-12-26, 안전 기능 3) ── */
+.offcard { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-md); padding: 14px 12px 12px; margin-bottom: 12px; }
+.offgrid { display: flex; flex-direction: column; gap: 8px; }
+.offgrid a.offlink { width: 100%; min-height: 48px; text-decoration: none; justify-content: flex-start; text-align: left; }
+.offgrid a.offlink span:last-child { margin-left: auto; color: var(--accent); font-size: 15px; flex: 0 0 auto; }
+
 </style>
 <!--PU-HEAD-->
 <style id="pu-css">
@@ -948,6 +963,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
       <div class="hero-total" id="preview">
         <p class="ht-label" data-i18n="calc.previewLabel"></p>
         <p class="refwarn" data-i18n="res.refWarn"></p>
+        <p class="asofage" data-asof-age hidden></p>
         <div class="prev-grid three">
           <div class="prev-box" id="prevDiscountBox">
             <span data-i18n="calc.prevDiscount"></span>
@@ -1192,6 +1208,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
         <section class="sumcard" id="summaryCard">
           <h3 class="h3" data-i18n="res.summaryTitle"></h3>
           <p class="refwarn" data-i18n="res.refWarn"></p>
+          <p class="asofage" data-asof-age hidden></p>
           <div class="rows" id="resRows"></div>
           <p class="prev-diff" id="sumLine"></p>
         </section>
@@ -1242,6 +1259,15 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
             <div class="fav-hd"><b data-i18n="res.favTitle"></b></div>
             <p class="hint" id="favEmpty" data-i18n="res.favEmpty"></p>
             <div id="favList" class="fav-list"></div>
+          </div>
+        </section>
+
+        <section class="offcard" id="offCard">
+          <h3 class="h3" data-i18n="res.goOfficialTitle"></h3>
+          <p class="hint" data-i18n="res.goOfficialHint"></p>
+          <div class="offgrid">
+            <a class="btn ghost offlink" href="https://www.semas.or.kr/" target="_blank" rel="noopener noreferrer"><span data-i18n="res.goSemas"></span><span aria-hidden="true">↗</span></a>
+            <a class="btn ghost offlink" href="https://www.mois.go.kr/frt/sub/a06/b08/localCurrency/screen.do" target="_blank" rel="noopener noreferrer"><span data-i18n="res.goMois"></span><span aria-hidden="true">↗</span></a>
           </div>
         </section>
 
@@ -1402,8 +1428,12 @@ I18N.ko = {
   "sub": "온누리 · 지역사랑상품권 · 카드 조합 비교",
   "navAria": "화면",
   "closeLabel": "닫기",
-  "tab": { "calc": "계산", "split": "배분", "check": "체크", "guide": "기준" },
-
+  "tab": {
+    "calc": "계산",
+    "split": "배분",
+    "check": "체크",
+    "guide": "기준"
+  },
   "onboard": {
     "title": "처음이라면 3가지만 확인하세요",
     "s1": "월 지출을 전통시장·골목·외식·대형마트·대중교통으로 나눠 넣어요",
@@ -1422,7 +1452,6 @@ I18N.ko = {
     "howPrivacy": "입력한 내용은 이 기기에만 저장되며 어디로도 전송되지 않아요. 이 도구는 참고용 계산기입니다.",
     "howStart": "시작하기"
   },
-
   "calc": {
     "kicker": "ONNURI · LOCAL PAY SAVINGS",
     "h1": "온누리·지역화폐,\n어떻게 쓰면 가장 아낄까요",
@@ -1441,10 +1470,15 @@ I18N.ko = {
     "prevLine": "신용카드 단일보다 연 {diff}원(월평균 {m}원) 더 아껴요.",
     "prevLineZero": "지출을 입력하면 조합별 절약액을 비교해 드려요.",
     "prevLineTie": "지금 입력값에서는 조합 간 차이가 크지 않아요.",
-
     "secSpend": "월 지출 구조",
     "secSpendHint": "매달 평균 지출을 항목별로 나눠 넣어 주세요. 연간 계산은 ×12로 환산해요.",
-    "spend": { "trad": "전통시장", "alley": "골목·동네가게", "food": "외식·음식점·카페", "mart": "대형마트·온라인몰", "transit": "대중교통" },
+    "spend": {
+      "trad": "전통시장",
+      "alley": "골목·동네가게",
+      "food": "외식·음식점·카페",
+      "mart": "대형마트·온라인몰",
+      "transit": "대중교통"
+    },
     "wonUnit": "원",
     "spendHelp": {
       "trad": "국세청에 등록된 전통시장에서의 장보기. 카드로 써도 40% 공제, 온누리로 쓰면 혜택 최대.",
@@ -1455,7 +1489,6 @@ I18N.ko = {
     },
     "monthlyTotal": "월 지출 합계",
     "monthlyTotalHelp": "온누리·지역화폐·카드 배분의 기준이 되는 한 달 합계예요.",
-
     "secPolicy": "온누리·지역화폐 설정",
     "secPolicyHint": "제도 값은 연도와 내 지역에 따라 달라요. 실제 공고를 확인해 직접 조정하세요.",
     "year": "적용 연도",
@@ -1477,7 +1510,6 @@ I18N.ko = {
     "localRateHelp": "내 시·군·구 공고의 할인율(인센티브)을 넣으세요. 2026년에는 10%가 많았고 8~14%로 달랐어요.",
     "localLimit": "지역화폐 월 할인 한도",
     "localLimitHelp": "혜택이 적용되는 월 구매(충전) 한도. 2026년에는 30만원이 많았으나 지역마다 20~100만원까지 달라요.",
-
     "secTax": "카드·소득공제 설정",
     "secTaxHint": "연말정산 효과는 카드 피킹률과 총급여·세율에 따라 달라져요.",
     "checkPick": "체크카드 피킹률",
@@ -1502,7 +1534,6 @@ I18N.ko = {
     "btnCalc": "결과 자세히 보기",
     "btnCalcHint": "입력값은 바꿀 때마다 바로 결과에 반영돼요."
   },
-
   "res": {
     "kicker": "YOUR SAVINGS",
     "h1": "지금 지출 구조에 가장 맞는 조합",
@@ -1582,9 +1613,12 @@ I18N.ko = {
     "undoSec": "({n}초)",
     "undoDone": "되돌렸어요.",
     "cheer": "한 달 장보기 계획이 조금만 바뀌어도 연말 가계에 든든한 여유가 생겨요. 오늘 딱 한 가지만 시작해 보세요.",
-    "aiBtn": "AI에게 이 결과 더 물어보기"
+    "aiBtn": "AI에게 이 결과 더 물어보기",
+    "goOfficialTitle": "공식 기관에서 직접 확인",
+    "goOfficialHint": "버튼을 누르면 공식 기관 페이지가 열려요. 실제 혜택·한도는 공식 안내가 기준이에요.",
+    "goSemas": "소상공인시장진흥공단 확인",
+    "goMois": "행정안전부 지역사랑상품권 안내"
   },
-
   "strat": {
     "mixed": "온누리 + 지역화폐 + 카드 최적",
     "local_credit": "지역화폐 + 신용카드",
@@ -1594,7 +1628,6 @@ I18N.ko = {
     "credit": "신용카드만",
     "check": "체크카드만"
   },
-
   "stratShort": {
     "mixed": "혼합 최적",
     "local_credit": "지역화폐+신용",
@@ -1604,7 +1637,6 @@ I18N.ko = {
     "credit": "신용카드만",
     "check": "체크카드만"
   },
-
   "rec": {
     "noSpend": "월 지출을 먼저 입력하면 어떤 수단이 얼마를 아껴 주는지 비교해 드려요.",
     "onnuriBoth": "온누리상품권으로 전통시장 {trad}원(총 {rateT}%), 골목·동네가게 {alley}원(총 {rateA}%)을 결제하면 월 {m}원이 돌아와요. 구매할인과 사용 후 환급을 합한 혜택이에요.",
@@ -1628,7 +1660,6 @@ I18N.ko = {
     "transit2026": "2026년 12월 31일까지 쓴 대중교통비 {transit}원은 40% 우대가 그대로 적용돼요.",
     "holiday": "명절 기간 전통시장 환급률 10%를 반영해 온누리 전통시장 혜택이 총 {rate}%가 됐어요."
   },
-
   "split": {
     "kicker": "MONTHLY SPLIT",
     "h1": "이렇게 나눠 쓰면 됩니다",
@@ -1672,7 +1703,6 @@ I18N.ko = {
     "r4d": "남은 지출은 피킹률이 높은 카드로 결제. 체크 30%·신용 15% 공제 차이와 피킹률을 함께 비교한 결과를 따르세요.",
     "routineTip": "디지털 온누리 앱에서 '연말정산 개인정보 수집·이용' 동의를 켜 두어야 사용액이 소득공제로 넘어가요."
   },
-
   "check": {
     "kicker": "CHECKLIST",
     "h1": "가맹점·사용 체크리스트",
@@ -1682,9 +1712,18 @@ I18N.ko = {
     "chkProgress": "{n} / {total} 확인",
     "chkAllDone": "12 / 12 모두 확인했어요",
     "chkGrp": {
-      "prep": { "t": "준비", "h": "앱 설치·동의·지역 공고 확인" },
-      "use": { "t": "사용", "h": "가맹점 확인과 잔액 관리" },
-      "care": { "t": "관리", "h": "한도·유효기간·예산 소진" }
+      "prep": {
+        "t": "준비",
+        "h": "앱 설치·동의·지역 공고 확인"
+      },
+      "use": {
+        "t": "사용",
+        "h": "가맹점 확인과 잔액 관리"
+      },
+      "care": {
+        "t": "관리",
+        "h": "한도·유효기간·예산 소진"
+      }
     },
     "chkItems": {
       "prep.0": "디지털 온누리 앱 설치·본인인증·카드 등록",
@@ -1711,7 +1750,6 @@ I18N.ko = {
       "이 계산기는 공개 자료를 바탕으로 한 참고용 추정이에요. 세법·지자체 조례·예산은 바뀔 수 있으니 공식 기관 안내를 확인하세요."
     ]
   },
-
   "guide": {
     "kicker": "REFERENCE",
     "h1": "제도 기준과 공식 확인처",
@@ -1761,18 +1799,51 @@ I18N.ko = {
     "sources": "기준일 2026-12-23. 2027년 경제정책방향(2026-12-22), 중소벤처기업부 온누리상품권 개편 방안(2026-10-01)·12월 특별할인 보도자료(2026-12-09), 행정안전부 2027년 지역사랑상품권 예산(2026-12-03), 국세청 연말정산 종합안내, 조세특례제한법 제126조의2(법률 제22152호, 2026-12-22 공포), 국가법령정보센터·찾기쉬운 생활법령정보를 바탕으로 정리했어요. 수치·제도는 이후 공고·개정으로 달라질 수 있으니 공식 기관에서 확인하세요.",
     "backTop": "계산 화면으로 돌아가기"
   },
-
   "links": {
-    "semas": { "n": "소상공인시장진흥공단", "s": "온누리상품권 발행·운영 기관" },
-    "mois_local": { "n": "행정안전부 지역사랑상품권", "s": "지역화폐 제도·운영 안내" },
-    "nts_yearend": { "n": "국세청 연말정산 종합안내", "s": "신용카드 등 소득공제 공제율·한도" },
-    "hometax": { "n": "국세청 홈택스", "s": "전통시장 정보 조회·간소화 자료" },
-    "moef": { "n": "재정경제부", "s": "2027년 경제정책방향 발표" },
-    "mss": { "n": "중소벤처기업부", "s": "온누리상품권 개편·할인 보도자료" },
-    "korea_brief": { "n": "정책브리핑 2027년 경제정책방향", "s": "2026-12-22 정부 상세브리핑" },
-    "korea_onnuri": { "n": "정책브리핑 디지털 온누리 안내", "s": "할인율·한도·사용처 안내" },
-    "easylaw": { "n": "찾기쉬운 생활법령정보", "s": "지역사랑상품권·전통시장 법령 안내" },
-    "law": { "n": "국가법령정보센터", "s": "조세특례제한법 제126조의2 원문" }
+    "semas": {
+      "n": "소상공인시장진흥공단",
+      "s": "온누리상품권 발행·운영 기관"
+    },
+    "mois_local": {
+      "n": "행정안전부 지역사랑상품권",
+      "s": "지역화폐 제도·운영 안내"
+    },
+    "nts_yearend": {
+      "n": "국세청 연말정산 종합안내",
+      "s": "신용카드 등 소득공제 공제율·한도"
+    },
+    "hometax": {
+      "n": "국세청 홈택스",
+      "s": "전통시장 정보 조회·간소화 자료"
+    },
+    "moef": {
+      "n": "재정경제부",
+      "s": "2027년 경제정책방향 발표"
+    },
+    "mss": {
+      "n": "중소벤처기업부",
+      "s": "온누리상품권 개편·할인 보도자료"
+    },
+    "korea_brief": {
+      "n": "정책브리핑 2027년 경제정책방향",
+      "s": "2026-12-22 정부 상세브리핑"
+    },
+    "korea_onnuri": {
+      "n": "정책브리핑 디지털 온누리 안내",
+      "s": "할인율·한도·사용처 안내"
+    },
+    "easylaw": {
+      "n": "찾기쉬운 생활법령정보",
+      "s": "지역사랑상품권·전통시장 법령 안내"
+    },
+    "law": {
+      "n": "국가법령정보센터",
+      "s": "조세특례제한법 제126조의2 원문"
+    }
+  },
+  "asOfAge": {
+    "warn": "기준일로부터 {n}일 경과 — 최신 기준 확인 권장",
+    "alert": "기준일로부터 {n}일 경과 — 규정 변동 가능성 높음, 공식 사이트에서 꼭 확인하세요"
   }
 };
 
@@ -1783,8 +1854,12 @@ I18N.en = {
   "sub": "Onnuri · local gift certificates · card mix compared",
   "navAria": "Screens",
   "closeLabel": "Close",
-  "tab": { "calc": "Calculate", "split": "Split", "check": "Check", "guide": "Reference" },
-
+  "tab": {
+    "calc": "Calculate",
+    "split": "Split",
+    "check": "Check",
+    "guide": "Reference"
+  },
   "onboard": {
     "title": "Three things to check first",
     "s1": "Enter your monthly spending split into traditional market, local shops, dining, big-box/online and transit",
@@ -1803,7 +1878,6 @@ I18N.en = {
     "howPrivacy": "Everything you enter stays on this device and is never sent anywhere. This tool is a reference calculator.",
     "howStart": "Start"
   },
-
   "calc": {
     "kicker": "ONNURI · LOCAL PAY SAVINGS",
     "h1": "Onnuri and local gift certificates:\nhow to spend for the biggest saving",
@@ -1822,10 +1896,15 @@ I18N.en = {
     "prevLine": "{diff} more per year (about {m} a month) than using a credit card alone.",
     "prevLineZero": "Enter your monthly spending to compare the saving of each mix.",
     "prevLineTie": "With these numbers the mixes make little difference.",
-
     "secSpend": "Monthly spending",
     "secSpendHint": "Enter your average monthly spending by category. Yearly figures are simply ×12.",
-    "spend": { "trad": "Traditional market", "alley": "Neighbourhood shops", "food": "Dining · cafés", "mart": "Big-box · online", "transit": "Public transit" },
+    "spend": {
+      "trad": "Traditional market",
+      "alley": "Neighbourhood shops",
+      "food": "Dining · cafés",
+      "mart": "Big-box · online",
+      "transit": "Public transit"
+    },
     "wonUnit": "₩",
     "spendHelp": {
       "trad": "Groceries at a traditional market registered with the NTS. 40% deduction even by card; Onnuri gives the biggest benefit.",
@@ -1836,7 +1915,6 @@ I18N.en = {
     },
     "monthlyTotal": "Monthly spending total",
     "monthlyTotalHelp": "The monthly total used as the base for allocating Onnuri, local certificates and cards.",
-
     "secPolicy": "Onnuri & local certificate settings",
     "secPolicyHint": "Rules depend on the year and your area. Check official notices and adjust the numbers yourself.",
     "year": "Rule year",
@@ -1858,7 +1936,6 @@ I18N.en = {
     "localRateHelp": "Enter the discount (incentive) rate from your city/county/district notice. In 2026 it was often 10% and ranged 8–14%.",
     "localLimit": "Local certificate monthly cap",
     "localLimitHelp": "The monthly purchase (top-up) amount that earns the benefit. In 2026 it was often ₩300,000 but varied from ₩200,000 to ₩1,000,000 by area.",
-
     "secTax": "Card & income-deduction settings",
     "secTaxHint": "The year-end effect depends on card reward rates, salary and tax rate.",
     "checkPick": "Debit card reward rate",
@@ -1883,7 +1960,6 @@ I18N.en = {
     "btnCalc": "See detailed results",
     "btnCalcHint": "Results update immediately whenever you change a value."
   },
-
   "res": {
     "kicker": "YOUR SAVINGS",
     "h1": "The mix that fits your spending",
@@ -1963,9 +2039,12 @@ I18N.en = {
     "undoSec": "({n}s)",
     "undoDone": "Restored.",
     "cheer": "A small change in how you pay each month adds up to real breathing room by year-end. Pick just one step to start today.",
-    "aiBtn": "Ask AI more about this result"
+    "aiBtn": "Ask AI more about this result",
+    "goOfficialTitle": "Check directly at the official site",
+    "goOfficialHint": "Opens the official page. Real benefits and limits follow the official notice.",
+    "goSemas": "SEMAS — Onnuri gift certificate",
+    "goMois": "MOIS — local gift certificates"
   },
-
   "strat": {
     "mixed": "Onnuri + local certificate + best card",
     "local_credit": "Local certificate + credit card",
@@ -1975,7 +2054,6 @@ I18N.en = {
     "credit": "Credit card only",
     "check": "Debit card only"
   },
-
   "stratShort": {
     "mixed": "Best mix",
     "local_credit": "Local+credit",
@@ -1985,7 +2063,6 @@ I18N.en = {
     "credit": "Credit only",
     "check": "Debit only"
   },
-
   "rec": {
     "noSpend": "Enter your monthly spending first and we will compare how much each method saves.",
     "onnuriBoth": "Paying {trad} at traditional markets (total {rateT}%) and {alley} at neighbourhood shops (total {rateA}%) with the Onnuri gift certificate returns about {m} a month — purchase discount plus refund after use.",
@@ -2009,7 +2086,6 @@ I18N.en = {
     "transit2026": "Transit spending of {transit} up to 31 Dec 2026 still gets the 40% bonus.",
     "holiday": "With the 10% holiday traditional-market refund, the Onnuri market benefit rises to a total {rate}%."
   },
-
   "split": {
     "kicker": "MONTHLY SPLIT",
     "h1": "Here is how to split your payments",
@@ -2053,7 +2129,6 @@ I18N.en = {
     "r4d": "Pay the rest with the card with the higher reward rate. Follow the comparison of the debit 30% vs credit 15% deduction gap and the reward gap.",
     "routineTip": "Turn on 'year-end tax settlement personal data' consent in the Digital Onnuri app so your spending is reported for the income deduction."
   },
-
   "check": {
     "kicker": "CHECKLIST",
     "h1": "Merchant & usage checklist",
@@ -2063,9 +2138,18 @@ I18N.en = {
     "chkProgress": "{n} / {total} checked",
     "chkAllDone": "12 / 12 all checked",
     "chkGrp": {
-      "prep": { "t": "Prepare", "h": "App setup, consent and local notice" },
-      "use": { "t": "Use", "h": "Merchant checks and balance" },
-      "care": { "t": "Manage", "h": "Caps, validity and sell-outs" }
+      "prep": {
+        "t": "Prepare",
+        "h": "App setup, consent and local notice"
+      },
+      "use": {
+        "t": "Use",
+        "h": "Merchant checks and balance"
+      },
+      "care": {
+        "t": "Manage",
+        "h": "Caps, validity and sell-outs"
+      }
     },
     "chkItems": {
       "prep.0": "Install the Digital Onnuri app, verify identity and register a card",
@@ -2092,7 +2176,6 @@ I18N.en = {
       "This calculator is a reference estimate from published materials. Tax law, local ordinances and budgets can change — check official notices."
     ]
   },
-
   "guide": {
     "kicker": "REFERENCE",
     "h1": "Rules and official sources",
@@ -2142,18 +2225,51 @@ I18N.en = {
     "sources": "As of 2026-12-23. Based on the 2027 Economic Policy Direction (2026-12-22), the Ministry of SMEs and Startups Onnuri reform plan (2026-10-01) and December special-discount release (2026-12-09), the Ministry of the Interior and Safety 2027 local gift certificate budget (2026-12-03), the NTS year-end settlement guide, and Article 126-2 of the Restriction of Special Taxation Act (Act No. 22152, promulgated 2026-12-22), the National Law Information Centre and Easy Law. Figures and rules may change; confirm with official bodies.",
     "backTop": "Back to the calculator"
   },
-
   "links": {
-    "semas": { "n": "KOSME (Small Enterprise and Market Service)", "s": "Issuer and operator of Onnuri gift certificates" },
-    "mois_local": { "n": "Ministry of the Interior and Safety — local gift certificates", "s": "System and operation guide" },
-    "nts_yearend": { "n": "NTS year-end settlement guide", "s": "Card income deduction rates and caps" },
-    "hometax": { "n": "NTS Hometax", "s": "Traditional market lookup and deduction data" },
-    "moef": { "n": "Ministry of Economy and Finance", "s": "2027 Economic Policy Direction" },
-    "mss": { "n": "Ministry of SMEs and Startups", "s": "Onnuri reform and discount releases" },
-    "korea_brief": { "n": "Policy Briefing — 2027 Economic Policy Direction", "s": "Government briefing, 2026-12-22" },
-    "korea_onnuri": { "n": "Policy Briefing — Digital Onnuri guide", "s": "Discount, cap and usage guide" },
-    "easylaw": { "n": "Easy Law Information", "s": "Local gift certificate and market law guide" },
-    "law": { "n": "National Law Information Centre", "s": "Article 126-2 of the Restriction of Special Taxation Act" }
+    "semas": {
+      "n": "KOSME (Small Enterprise and Market Service)",
+      "s": "Issuer and operator of Onnuri gift certificates"
+    },
+    "mois_local": {
+      "n": "Ministry of the Interior and Safety — local gift certificates",
+      "s": "System and operation guide"
+    },
+    "nts_yearend": {
+      "n": "NTS year-end settlement guide",
+      "s": "Card income deduction rates and caps"
+    },
+    "hometax": {
+      "n": "NTS Hometax",
+      "s": "Traditional market lookup and deduction data"
+    },
+    "moef": {
+      "n": "Ministry of Economy and Finance",
+      "s": "2027 Economic Policy Direction"
+    },
+    "mss": {
+      "n": "Ministry of SMEs and Startups",
+      "s": "Onnuri reform and discount releases"
+    },
+    "korea_brief": {
+      "n": "Policy Briefing — 2027 Economic Policy Direction",
+      "s": "Government briefing, 2026-12-22"
+    },
+    "korea_onnuri": {
+      "n": "Policy Briefing — Digital Onnuri guide",
+      "s": "Discount, cap and usage guide"
+    },
+    "easylaw": {
+      "n": "Easy Law Information",
+      "s": "Local gift certificate and market law guide"
+    },
+    "law": {
+      "n": "National Law Information Centre",
+      "s": "Article 126-2 of the Restriction of Special Taxation Act"
+    }
+  },
+  "asOfAge": {
+    "warn": "{n} days since the basis date — check for updated figures",
+    "alert": "{n} days since the basis date — rules may have changed; check the official site"
   }
 };
 
@@ -2164,8 +2280,12 @@ I18N.ja = {
   "sub": "オンヌリ・地域商品券・カードの組合せ比較",
   "navAria": "画面",
   "closeLabel": "閉じる",
-  "tab": { "calc": "計算", "split": "配分", "check": "チェック", "guide": "基準" },
-
+  "tab": {
+    "calc": "計算",
+    "split": "配分",
+    "check": "チェック",
+    "guide": "基準"
+  },
   "onboard": {
     "title": "最初に確認する3つのこと",
     "s1": "毎月の支出を伝統市場・路地裏・外食・大型スーパー・公共交通に分けて入力",
@@ -2184,7 +2304,6 @@ I18N.ja = {
     "howPrivacy": "入力内容はこの端末にのみ保存され、どこにも送信されません。このツールは参考用の計算機です。",
     "howStart": "はじめる"
   },
-
   "calc": {
     "kicker": "ONNURI · LOCAL PAY SAVINGS",
     "h1": "オンヌリ・地域商品券、\nどう使えば一番得か",
@@ -2203,10 +2322,15 @@ I18N.ja = {
     "prevLine": "クレジットカード単独より年間 {diff}（月平均 {m}）お得です。",
     "prevLineZero": "支出を入力すると組合せごとの節約額を比較します。",
     "prevLineTie": "この入力値では組合せごとの差は大きくありません。",
-
     "secSpend": "毎月の支出構造",
     "secSpendHint": "毎月の平均支出を項目ごとに入力してください。年間は×12で換算します。",
-    "spend": { "trad": "伝統市場", "alley": "路地裏・近所の店", "food": "外食・飲食店・カフェ", "mart": "大型スーパー・ネット通販", "transit": "公共交通" },
+    "spend": {
+      "trad": "伝統市場",
+      "alley": "路地裏・近所の店",
+      "food": "外食・飲食店・カフェ",
+      "mart": "大型スーパー・ネット通販",
+      "transit": "公共交通"
+    },
     "wonUnit": "ウォン",
     "spendHelp": {
       "trad": "国税庁登録の伝統市場での買い物。カードでも40％控除、オンヌリなら特典最大。",
@@ -2217,7 +2341,6 @@ I18N.ja = {
     },
     "monthlyTotal": "月の支出合計",
     "monthlyTotalHelp": "オンヌリ・地域商品券・カード配分の基準となる1か月の合計です。",
-
     "secPolicy": "オンヌリ・地域商品券の設定",
     "secPolicyHint": "制度の数値は年と地域で変わります。実際の公表を見て調整してください。",
     "year": "適用年",
@@ -2239,7 +2362,6 @@ I18N.ja = {
     "localRateHelp": "お住まいの市・郡・区の告知にある割引率（インセンティブ）を入力してください。2026年は10％が多く8～14％でした。",
     "localLimit": "地域商品券の月割引上限",
     "localLimitHelp": "特典が付く月の購入（チャージ）上限。2026年は30万ウォンが多かったものの地域により20～100万ウォンでした。",
-
     "secTax": "カード・所得控除の設定",
     "secTaxHint": "年末調整の効果はカード還元率と総給与・税率で変わります。",
     "checkPick": "デビットカード還元率",
@@ -2264,7 +2386,6 @@ I18N.ja = {
     "btnCalc": "結果を詳しく見る",
     "btnCalcHint": "入力値は変えるたびにすぐ結果へ反映されます。"
   },
-
   "res": {
     "kicker": "YOUR SAVINGS",
     "h1": "今の支出構造に最も合う組合せ",
@@ -2344,9 +2465,12 @@ I18N.ja = {
     "undoSec": "（{n}秒）",
     "undoDone": "元に戻しました。",
     "cheer": "毎月の支払い方を少し変えるだけで、年末には家計にうれしいゆとりが生まれます。今日は一つだけ始めてみましょう。",
-    "aiBtn": "AIにこの結果をもっと聞く"
+    "aiBtn": "AIにこの結果をもっと聞く",
+    "goOfficialTitle": "公式サイトで直接確認",
+    "goOfficialHint": "ボタンを押すと公式ページが開きます。実際の特典・上限は公式案内が基準です。",
+    "goSemas": "小商工人市場振興公団",
+    "goMois": "行政安全部 地域愛商品券"
   },
-
   "strat": {
     "mixed": "オンヌリ＋地域商品券＋カード最適",
     "local_credit": "地域商品券＋クレジット",
@@ -2356,7 +2480,6 @@ I18N.ja = {
     "credit": "クレジットカードのみ",
     "check": "デビットカードのみ"
   },
-
   "stratShort": {
     "mixed": "最適ミックス",
     "local_credit": "地域券＋クレジット",
@@ -2366,7 +2489,6 @@ I18N.ja = {
     "credit": "クレジットのみ",
     "check": "デビットのみ"
   },
-
   "rec": {
     "noSpend": "まず月の支出を入力すると、どの手段がいくら節約になるか比較します。",
     "onnuriBoth": "オンヌリ商品券で伝統市場 {trad}（計 {rateT}％）、路地裏・近所の店 {alley}（計 {rateA}％）を支払うと月 {m} 戻ってきます。購入割引と利用後の還付を合わせた特典です。",
@@ -2390,7 +2512,6 @@ I18N.ja = {
     "transit2026": "2026年12月31日までに使った公共交通費 {transit} は40％の優遇がそのまま適用されます。",
     "holiday": "祝日期間の伝統市場還付率10％を反映し、オンヌリの伝統市場特典は計 {rate}％になりました。"
   },
-
   "split": {
     "kicker": "MONTHLY SPLIT",
     "h1": "こう分けて使えば大丈夫",
@@ -2434,7 +2555,6 @@ I18N.ja = {
     "r4d": "残りの支出は還元率の高いカードで。デビット30％・クレジット15％の控除差と還元率を比べた結果に従いましょう。",
     "routineTip": "デジタルオンヌリアプリで「年末調整の個人情報収集・利用」に同意しておかないと、利用額が所得控除に届きません。"
   },
-
   "check": {
     "kicker": "CHECKLIST",
     "h1": "加盟店・利用チェックリスト",
@@ -2444,9 +2564,18 @@ I18N.ja = {
     "chkProgress": "{n} / {total} 確認",
     "chkAllDone": "12 / 12 すべて確認しました",
     "chkGrp": {
-      "prep": { "t": "準備", "h": "アプリ・同意・地域の告知確認" },
-      "use": { "t": "利用", "h": "加盟店確認と残高管理" },
-      "care": { "t": "管理", "h": "上限・有効期限・予算の尽き" }
+      "prep": {
+        "t": "準備",
+        "h": "アプリ・同意・地域の告知確認"
+      },
+      "use": {
+        "t": "利用",
+        "h": "加盟店確認と残高管理"
+      },
+      "care": {
+        "t": "管理",
+        "h": "上限・有効期限・予算の尽き"
+      }
     },
     "chkItems": {
       "prep.0": "デジタルオンヌリアプリをインストールし本人認証・カード登録",
@@ -2473,7 +2602,6 @@ I18N.ja = {
       "この計算機は公開資料に基づく参考推計です。税法・自治体の条例・予算は変わるので公式機関の案内を確認してください。"
     ]
   },
-
   "guide": {
     "kicker": "REFERENCE",
     "h1": "制度の基準と公式の確認先",
@@ -2523,18 +2651,51 @@ I18N.ja = {
     "sources": "基準日2026-12-23。2027年経済政策方向（2026-12-22）、中小ベンチャー企業部のオンヌリ商品券改正方案（2026-10-01）・12月特別割引の報道資料（2026-12-09）、行政安全部の2027年地域商品券予算（2026-12-03）、国税庁の年末調整総合案内、租税特例制限法第126条の2（法律第22152号、2026-12-22公布）、国家法令情報センター・わかりやすい生活法令情報をもとに整理しました。数値・制度はその後の告知・改正で変わる場合があるので公式機関で確認してください。",
     "backTop": "計算画面に戻る"
   },
-
   "links": {
-    "semas": { "n": "小商工人市場振興公団", "s": "オンヌリ商品券の発行・運営機関" },
-    "mois_local": { "n": "行政安全部 地域商品券", "s": "地域通貨の制度・運営案内" },
-    "nts_yearend": { "n": "国税庁 年末調整総合案内", "s": "カード等の所得控除率・上限" },
-    "hometax": { "n": "国税庁 ホームタックス", "s": "伝統市場情報照会・控除資料" },
-    "moef": { "n": "企画財政部（経済財政部）", "s": "2027年経済政策方向の発表" },
-    "mss": { "n": "中小ベンチャー企業部", "s": "オンヌリ商品券の改正・割引報道資料" },
-    "korea_brief": { "n": "政策ブリーフィング 2027年経済政策方向", "s": "2026-12-22 政府の詳細説明" },
-    "korea_onnuri": { "n": "政策ブリーフィング デジタルオンヌリ案内", "s": "割引率・上限・利用先の案内" },
-    "easylaw": { "n": "わかりやすい生活法令情報", "s": "地域商品券・伝統市場の法令案内" },
-    "law": { "n": "国家法令情報センター", "s": "租税特例制限法第126条の2 原文" }
+    "semas": {
+      "n": "小商工人市場振興公団",
+      "s": "オンヌリ商品券の発行・運営機関"
+    },
+    "mois_local": {
+      "n": "行政安全部 地域商品券",
+      "s": "地域通貨の制度・運営案内"
+    },
+    "nts_yearend": {
+      "n": "国税庁 年末調整総合案内",
+      "s": "カード等の所得控除率・上限"
+    },
+    "hometax": {
+      "n": "国税庁 ホームタックス",
+      "s": "伝統市場情報照会・控除資料"
+    },
+    "moef": {
+      "n": "企画財政部（経済財政部）",
+      "s": "2027年経済政策方向の発表"
+    },
+    "mss": {
+      "n": "中小ベンチャー企業部",
+      "s": "オンヌリ商品券の改正・割引報道資料"
+    },
+    "korea_brief": {
+      "n": "政策ブリーフィング 2027年経済政策方向",
+      "s": "2026-12-22 政府の詳細説明"
+    },
+    "korea_onnuri": {
+      "n": "政策ブリーフィング デジタルオンヌリ案内",
+      "s": "割引率・上限・利用先の案内"
+    },
+    "easylaw": {
+      "n": "わかりやすい生活法令情報",
+      "s": "地域商品券・伝統市場の法令案内"
+    },
+    "law": {
+      "n": "国家法令情報センター",
+      "s": "租税特例制限法第126条の2 原文"
+    }
+  },
+  "asOfAge": {
+    "warn": "基準日から{n}日経過 — 最新の基準をご確認ください",
+    "alert": "基準日から{n}日経過 — 制度変更の可能性が高いため、公式サイトで必ず確認してください"
   }
 };
 
@@ -2545,8 +2706,12 @@ I18N.zh = {
   "sub": "Onnuri · 地方商品券 · 银行卡组合比较",
   "navAria": "页面",
   "closeLabel": "关闭",
-  "tab": { "calc": "计算", "split": "分配", "check": "清单", "guide": "基准" },
-
+  "tab": {
+    "calc": "计算",
+    "split": "分配",
+    "check": "清单",
+    "guide": "基准"
+  },
   "onboard": {
     "title": "初次使用先看这三点",
     "s1": "把每月支出分为传统市场、小巷商铺、餐饮、大型超市、公共交通分别填入",
@@ -2565,7 +2730,6 @@ I18N.zh = {
     "howPrivacy": "输入内容只保存在本机，不会发送到任何地方。本工具是参考计算器。",
     "howStart": "开始"
   },
-
   "calc": {
     "kicker": "ONNURI · LOCAL PAY SAVINGS",
     "h1": "Onnuri·地方商品券，\n怎么花最省？",
@@ -2584,10 +2748,15 @@ I18N.zh = {
     "prevLine": "比只用信用卡每年多省 {diff}（月均 {m}）。",
     "prevLineZero": "输入支出后，这里会比较各组合的节省额。",
     "prevLineTie": "按当前输入，各组合差别不大。",
-
     "secSpend": "每月支出结构",
     "secSpendHint": "请把月均支出按项目分开填入。全年按×12换算。",
-    "spend": { "trad": "传统市场", "alley": "小巷·社区店铺", "food": "外食·餐厅·咖啡", "mart": "大型超市·网购", "transit": "公共交通" },
+    "spend": {
+      "trad": "传统市场",
+      "alley": "小巷·社区店铺",
+      "food": "外食·餐厅·咖啡",
+      "mart": "大型超市·网购",
+      "transit": "公共交通"
+    },
     "wonUnit": "韩元",
     "spendHelp": {
       "trad": "在国税厅登记的传统市场购物。用卡也有40%抵扣，用 Onnuri 优惠最大。",
@@ -2598,7 +2767,6 @@ I18N.zh = {
     },
     "monthlyTotal": "每月支出合计",
     "monthlyTotalHelp": "作为 Onnuri、地方商品券、银行卡分配基准的每月合计。",
-
     "secPolicy": "Onnuri·地方商品券设置",
     "secPolicyHint": "制度数值随年份和地区变化。请核对官方公告后自行调整。",
     "year": "适用年份",
@@ -2620,7 +2788,6 @@ I18N.zh = {
     "localRateHelp": "填入你所在市·郡·区公告的优惠率（激励）。2026年多为10%，范围在8%～14%。",
     "localLimit": "地方商品券月优惠限额",
     "localLimitHelp": "享受优惠的月购买（充值）限额。2026年多为30万韩元，但各地区在20万～100万韩元不等。",
-
     "secTax": "银行卡·所得税抵扣设置",
     "secTaxHint": "年末效果取决于银行卡回馈率、总工资和税率。",
     "checkPick": "借记卡回馈率",
@@ -2645,7 +2812,6 @@ I18N.zh = {
     "btnCalc": "查看详细结果",
     "btnCalcHint": "输入值一改，结果立即更新。"
   },
-
   "res": {
     "kicker": "YOUR SAVINGS",
     "h1": "最适合当前支出结构的组合",
@@ -2725,9 +2891,12 @@ I18N.zh = {
     "undoSec": "（{n}秒）",
     "undoDone": "已撤销。",
     "cheer": "每月换一种支付方式，到年底就能攒下实实在在的余裕。今天先从一个开始试试吧。",
-    "aiBtn": "向AI进一步询问这个结果"
+    "aiBtn": "向AI进一步询问这个结果",
+    "goOfficialTitle": "前往官方机构直接确认",
+    "goOfficialHint": "点击后打开官方页面。实际优惠与额度以官方说明为准。",
+    "goSemas": "小工商业者市场振兴公团",
+    "goMois": "行政安全部 地区爱心商品券"
   },
-
   "strat": {
     "mixed": "Onnuri＋地方商品券＋最佳银行卡",
     "local_credit": "地方商品券＋信用卡",
@@ -2737,7 +2906,6 @@ I18N.zh = {
     "credit": "只用信用卡",
     "check": "只用借记卡"
   },
-
   "stratShort": {
     "mixed": "最佳混合",
     "local_credit": "地方券＋信用卡",
@@ -2747,7 +2915,6 @@ I18N.zh = {
     "credit": "只用信用卡",
     "check": "只用借记卡"
   },
-
   "rec": {
     "noSpend": "先输入每月支出，就会比较各方式能省多少。",
     "onnuriBoth": "用 Onnuri商品券支付传统市场 {trad}（共 {rateT}%）、小巷·社区店铺 {alley}（共 {rateA}%），每月可返还约 {m}。这是购买折扣加消费后返还的合计优惠。",
@@ -2771,7 +2938,6 @@ I18N.zh = {
     "transit2026": "2026年12月31日之前使用的公共交通费 {transit} 仍适用40%优惠。",
     "holiday": "已反映节日期间传统市场返还率10%，Onnuri 传统市场优惠共达 {rate}%。"
   },
-
   "split": {
     "kicker": "MONTHLY SPLIT",
     "h1": "这样分配支付就行",
@@ -2815,7 +2981,6 @@ I18N.zh = {
     "r4d": "剩余支出用回馈率更高的银行卡。按借记卡30%·信用卡15%抵扣差与回馈率的比较结果来选。",
     "routineTip": "须在数字 Onnuri App 中打开“年末清算个人信息收集·利用”同意，消费额才会进入所得税抵扣。"
   },
-
   "check": {
     "kicker": "CHECKLIST",
     "h1": "加盟店·使用清单",
@@ -2825,9 +2990,18 @@ I18N.zh = {
     "chkProgress": "已确认 {n} / {total}",
     "chkAllDone": "12 / 12 已全部确认",
     "chkGrp": {
-      "prep": { "t": "准备", "h": "App、同意、地区公告确认" },
-      "use": { "t": "使用", "h": "确认加盟店与余额" },
-      "care": { "t": "管理", "h": "限额·有效期·预算用完" }
+      "prep": {
+        "t": "准备",
+        "h": "App、同意、地区公告确认"
+      },
+      "use": {
+        "t": "使用",
+        "h": "确认加盟店与余额"
+      },
+      "care": {
+        "t": "管理",
+        "h": "限额·有效期·预算用完"
+      }
     },
     "chkItems": {
       "prep.0": "安装数字 Onnuri App、本人认证并登记银行卡",
@@ -2854,7 +3028,6 @@ I18N.zh = {
       "本计算器是基于公开资料的参考估算。税法、地方条例、预算可能变化，请以官方机构公告为准。"
     ]
   },
-
   "guide": {
     "kicker": "REFERENCE",
     "h1": "制度基准与官方查询渠道",
@@ -2904,18 +3077,51 @@ I18N.zh = {
     "sources": "基准日2026-12-23。依据2027年经济政策方向（2026-12-22）、中小风险企业部 Onnuri商品券改革方案（2026-10-01）及12月特别折扣新闻稿（2026-12-09）、行政安全部2027年地方商品券预算（2026-12-03）、国税厅年末清算综合指南、租税特例限制法第126条之2（法律第22152号，2026-12-22公布）、国家法令情报中心·易找生活法令情报整理。数值·制度可能因后续公告·修订而变化，请向官方机构确认。",
     "backTop": "返回计算页面"
   },
-
   "links": {
-    "semas": { "n": "小工商业者市场振兴公团", "s": "Onnuri商品券发行·运营机构" },
-    "mois_local": { "n": "行政安全部 地方商品券", "s": "地方货币制度·运营指南" },
-    "nts_yearend": { "n": "国税厅 年末清算综合指南", "s": "信用卡等所得税抵扣率·限额" },
-    "hometax": { "n": "国税厅 Hometax", "s": "传统市场信息查询·抵扣资料" },
-    "moef": { "n": "企划财政部（经济财政部）", "s": "2027年经济政策方向发布" },
-    "mss": { "n": "中小风险企业部", "s": "Onnuri商品券改革·折扣新闻稿" },
-    "korea_brief": { "n": "政策简报 2027年经济政策方向", "s": "2026-12-22 政府详细说明" },
-    "korea_onnuri": { "n": "政策简报 数字 Onnuri 指南", "s": "优惠率·限额·使用处指南" },
-    "easylaw": { "n": "易找生活法令情报", "s": "地方商品券·传统市场法令指南" },
-    "law": { "n": "国家法令情报中心", "s": "租税特例限制法第126条之2 原文" }
+    "semas": {
+      "n": "小工商业者市场振兴公团",
+      "s": "Onnuri商品券发行·运营机构"
+    },
+    "mois_local": {
+      "n": "行政安全部 地方商品券",
+      "s": "地方货币制度·运营指南"
+    },
+    "nts_yearend": {
+      "n": "国税厅 年末清算综合指南",
+      "s": "信用卡等所得税抵扣率·限额"
+    },
+    "hometax": {
+      "n": "国税厅 Hometax",
+      "s": "传统市场信息查询·抵扣资料"
+    },
+    "moef": {
+      "n": "企划财政部（经济财政部）",
+      "s": "2027年经济政策方向发布"
+    },
+    "mss": {
+      "n": "中小风险企业部",
+      "s": "Onnuri商品券改革·折扣新闻稿"
+    },
+    "korea_brief": {
+      "n": "政策简报 2027年经济政策方向",
+      "s": "2026-12-22 政府详细说明"
+    },
+    "korea_onnuri": {
+      "n": "政策简报 数字 Onnuri 指南",
+      "s": "优惠率·限额·使用处指南"
+    },
+    "easylaw": {
+      "n": "易找生活法令情报",
+      "s": "地方商品券·传统市场法令指南"
+    },
+    "law": {
+      "n": "国家法令情报中心",
+      "s": "租税特例限制法第126条之2 原文"
+    }
+  },
+  "asOfAge": {
+    "warn": "距基准日已过 {n} 天 — 建议确认最新标准",
+    "alert": "距基准日已过 {n} 天 — 规定可能已变动，请务必在官方网站确认"
   }
 };
 
@@ -3071,6 +3277,18 @@ var ONNURI_ENGINE = (function () {
   function has(a, v) { return a.indexOf(v) >= 0; }
   function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
   function round(n) { return Math.round(Number(n) || 0); }
+
+  /* 안전 기능 1: 기준일(asOf) 경과 배지 — 30일 이상 warn, 60일 이상 alert, 30일 미만 ok */
+  function asOfAge(asOf, now) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(asOf || ''));
+    if (!m) return { days: 0, level: 'ok' };
+    var base = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+    var n = (now && typeof now.getFullYear === 'function') ? now : new Date();
+    var today = Date.UTC(n.getFullYear(), n.getMonth(), n.getDate());
+    var days = Math.floor((today - base) / 86400000);
+    if (!(days > 0)) days = 0;
+    return { days: days, level: days >= 30 ? (days >= 60 ? 'alert' : 'warn') : 'ok' };
+  }
   function r1(n) { return Math.round((Number(n) || 0) * 10) / 10; }
 
   /* 입력 정리: 알 수 없는 값·범위 밖 값은 기본값/경계로 바꾼다. */
@@ -3513,6 +3731,7 @@ var ONNURI_ENGINE = (function () {
     normalize: normalize,
     evaluate: evaluate,
     calcDeduction: calcDeduction,
+    asOfAge: asOfAge,
     _clamp: clamp,
     _r1: r1
   };
@@ -3754,6 +3973,31 @@ var ONNURI_ENGINE = (function () {
     } catch (e) { return false; }
   }
 
+  /* ── 기준일 경과 배지 (안전 기능 1) · 공식 직행 버튼 새 탭(안전 기능 3) ── */
+  function renderAsOfAge() {
+    var nodes = D.querySelectorAll('.asofage');
+    if (!nodes.length) return;
+    var info = E.asOfAge(DATA.ASOF, new Date());
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (info.level === 'ok') {
+        el.hidden = true; el.textContent = ''; el.className = 'asofage';
+        el.removeAttribute('data-level'); el.removeAttribute('data-days');
+        continue;
+      }
+      el.hidden = false;
+      el.className = 'asofage ' + info.level;
+      el.setAttribute('data-level', info.level);
+      el.setAttribute('data-days', String(info.days));
+      el.textContent = T('asOfAge.' + info.level, { n: info.days });
+    }
+  }
+  function enhanceOfficialLinks() {
+    if (W.__ONC_MINI) return;
+    var links = D.querySelectorAll('a.offlink');
+    for (var i = 0; i < links.length; i++) links[i].setAttribute('target', '_blank');
+  }
+
   /* ── 정적 문구 ── */
   function applyStatic() {
     var nodes = D.querySelectorAll('[data-i18n]');
@@ -3773,6 +4017,7 @@ var ONNURI_ENGINE = (function () {
     updateYearFields();
     renderChecklist();
     renderGuide();
+    renderAsOfAge();
   }
 
   function setLang(lang) {
@@ -4441,6 +4686,7 @@ var ONNURI_ENGINE = (function () {
     loadAll();
     D.documentElement.lang = state.lang;
     D.documentElement.setAttribute('data-theme', state.theme);
+    enhanceOfficialLinks();
     applyStatic();
     syncInputsToDOM();
     bind();
